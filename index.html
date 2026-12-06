@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doclasio — Vos documents se classent tout seuls</title>
+<meta name="description" content="Doclasio récupère et classe automatiquement les documents de chaque dossier depuis vos e-mails et votre Drive, et signale les pièces manquantes — en lecture seule, sans jamais toucher aux originaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2b7fff; --accent-h:#4f93ff; --accent2:#5b46d8; --ink:#1a2340; --muted:#5b6478;
+    --line:#e6ebf3; --bg:#ffffff; --soft:#f5f8fe; --ok:#22a06b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:13px 22px;border-radius:12px;transition:.15s;border:0;cursor:pointer;font-size:15px}
+  .btn:hover{background:var(--accent-h)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid #cfe0ff}
+  .btn.ghost:hover{background:var(--soft)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .navin{display:flex;align-items:center;gap:14px;padding:14px 0}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;flex:none}
+  .brandname{font-weight:800;font-size:18px;letter-spacing:.2px}
+  .slogan{color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.3px}
+  .navin .spacer{flex:1}
+  .navlinks a{color:var(--ink);font-weight:600;font-size:14.5px;margin-right:20px}
+  .navlinks a:hover{color:var(--accent)}
+  @media(max-width:720px){ .navlinks{display:none} .slogan{display:none} }
+
+  /* HERO */
+  .hero{padding:72px 0 52px;text-align:center;background:radial-gradient(1200px 400px at 50% -80px,#eaf2ff 0,rgba(234,242,255,0) 70%)}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#eaf2ff;color:var(--accent);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:22px}
+  .hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
+  .hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:660px;margin:0 auto 30px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .reassure{margin-top:20px;color:var(--muted);font-size:13.5px;font-weight:600}
+  .reassure b{color:var(--ok)}
+
+  section{padding:58px 0}
+  .eyebrow{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 10px}
+  h2.sec{font-size:clamp(25px,4vw,34px);margin:0 0 14px;font-weight:800;letter-spacing:-.5px}
+  .sec-sub{color:var(--muted);font-size:17px;max-width:620px;margin:0 0 30px}
+  .center{text-align:center}.center .sec-sub{margin-left:auto;margin-right:auto}
+
+  /* PROBLEME */
+  .pains{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .pain{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:#334;font-size:15.5px;font-style:italic}
+  .pain::before{content:"“";color:var(--accent);font-weight:900;font-size:26px;margin-right:4px;vertical-align:-8px}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;position:relative;box-shadow:0 1px 2px rgba(26,35,64,.04)}
+  .step .num{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .step h3{margin:0 0 6px;font-size:17.5px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* BENEFITS */
+  .benefits{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .bgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .ben{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .ben .ic{font-size:24px;flex:none}
+  .ben h3{margin:0 0 4px;font-size:16.5px}
+  .ben p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* TRUST */
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+  .trust .t{padding:18px 12px}
+  .trust .ic{font-size:26px}
+  .trust h4{margin:10px 0 4px;font-size:15px}
+  .trust p{margin:0;color:var(--muted);font-size:13px}
+
+  /* OFFER */
+  .offer{background:linear-gradient(135deg,#1a2340,#223a74);color:#fff;border-radius:22px;padding:40px 34px;text-align:center}
+  .offer .eyebrow{color:#9ec2ff}
+  .offer h2{color:#fff;font-size:clamp(24px,4vw,32px);margin:0 0 10px;font-weight:800}
+  .offer p.sub{color:#c7d4ef;max-width:560px;margin:0 auto 26px;font-size:16px}
+  .prices{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .price{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px 26px;min-width:200px}
+  .price.hot{background:#fff;color:var(--ink);border-color:#fff;position:relative}
+  .price .lbl{font-size:13px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:1px}
+  .price .amt{font-size:38px;font-weight:900;margin:8px 0 2px}
+  .price .amt span{font-size:15px;font-weight:600;opacity:.7}
+  .price .desc{font-size:13.5px;opacity:.85}
+  .price.hot .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .micro{color:#9fb2d6;font-size:12.5px;margin-top:4px}
+
+  /* CONTACT */
+  .contact{text-align:center}
+  .mail{display:inline-block;font-size:19px;font-weight:700;margin-top:6px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--muted);font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  .foot a{color:var(--muted)}.foot a:hover{color:var(--accent)}
+
+  @media(max-width:720px){ .pains,.steps,.bgrid,.trust{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap navin">
+    <div class="logo">D</div>
+    <div>
+      <div class="brandname">DOCLASIO</div>
+      <div class="slogan">Classez • Organisez • Automatisez</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="navlinks">
+      <a href="#probleme">Le problème</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#offre">Offre</a>
+    </div>
+    <a class="btn" href="#contact">Demander une démo</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill">🏠 Pensé pour les agences immobilières</span>
+    <h1>Vos documents<br><em>se classent tout seuls.</em></h1>
+    <p class="lead">Doclasio récupère les pièces de chaque dossier depuis vos e-mails et votre Drive, les classe automatiquement et signale ce qui manque — pour que vous arrêtiez de courir après les documents.</p>
+    <div class="cta">
+      <a class="btn" href="#contact">Demander une démo</a>
+      <a class="btn ghost" href="#comment">Voir comment ça marche</a>
+    </div>
+    <div class="reassure">🔒 <b>Lecture seule</b> — rien n'est modifié, déplacé ni supprimé dans vos mails ou votre Drive.</div>
+  </div>
+</header>
+
+<section id="probleme">
+  <div class="wrap">
+    <p class="eyebrow">Le problème</p>
+    <h2 class="sec">Chaque mandat, la même course aux pièces</h2>
+    <p class="sec-sub">Diagnostics, titres de propriété, pièces d'identité, compromis… éparpillés entre les mails, le Drive et les relances. Résultat : du temps perdu et des dossiers qui bloquent.</p>
+    <div class="pains">
+      <div class="pain">Je cours après les diagnostics et les pièces d'identité à chaque mandat.</div>
+      <div class="pain">Le document est quelque part dans mes mails — mais lequel, de qui, et à quelle date ?</div>
+      <div class="pain">On a relancé un vendeur pour une pièce qu'il avait déjà envoyée il y a trois semaines.</div>
+      <div class="pain">Au moment de signer, il manque toujours une pièce et le rendez-vous notaire décale.</div>
+    </div>
+  </div>
+</section>
+
+<section id="comment" class="benefits">
+  <div class="wrap center">
+    <p class="eyebrow">Comment ça marche</p>
+    <h2 class="sec">Trois étapes, puis plus rien à faire</h2>
+    <p class="sec-sub">Vous connectez vos outils une fois ; Doclasio s'occupe du reste, en continu.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Vous connectez</h3><p>Votre boîte e-mail et votre Drive, en toute sécurité et en lecture seule.</p></div>
+      <div class="step"><div class="num">2</div><h3>Doclasio classe</h3><p>Chaque pièce est rattachée au bon dossier, rangée au bon endroit — l'outil propose, vous validez.</p></div>
+      <div class="step"><div class="num">3</div><h3>Vous gardez l'œil</h3><p>La liste des pièces manquantes est toujours à jour, et vous recevez un récapitulatif clair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Les bénéfices</p>
+    <h2 class="sec">Ce que votre agence y gagne</h2>
+    <div class="bgrid">
+      <div class="ben"><div class="ic">⏱️</div><div><h3>Du temps récupéré</h3><p>Fini le tri manuel et les relances à l'aveugle : le classement se fait tout seul.</p></div></div>
+      <div class="ben"><div class="ic">✅</div><div><h3>Zéro pièce oubliée</h3><p>Vous voyez en un coup d'œil ce qui manque dans chaque dossier, avant la signature.</p></div></div>
+      <div class="ben"><div class="ic">🗂️</div><div><h3>Tout au même endroit</h3><p>Chaque dossier, ses documents et son avancement, accessibles à toute l'équipe.</p></div></div>
+      <div class="ben"><div class="ic">🕓</div><div><h3>L'historique récupéré</h3><p>Doclasio ne part pas de zéro : il peut reprendre le passé documentaire de vos dossiers.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="wrap center">
+    <p class="eyebrow">Confiance</p>
+    <h2 class="sec">Conçu pour qu'on vous confie vos dossiers</h2>
+    <div class="trust">
+      <div class="t"><div class="ic">🔒</div><h4>Lecture seule</h4><p>Vos originaux ne sont jamais touchés.</p></div>
+      <div class="t"><div class="ic">🧭</div><h4>Validation humaine</h4><p>L'outil propose, vous confirmez. Pas de rattachement au hasard.</p></div>
+      <div class="t"><div class="ic">🛡️</div><h4>Données privées</h4><p>Chaque agence est cloisonnée. Rien n'est vendu.</p></div>
+      <div class="t"><div class="ic">🎛️</div><h4>Vous décidez</h4><p>Vous choisissez les dossiers et la période synchronisés.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="offre">
+  <div class="wrap">
+    <div class="offer">
+      <p class="eyebrow">Offre de lancement</p>
+      <h2>Un prix simple, pensé comme une fraction du temps gagné</h2>
+      <p class="sub">Doclasio reprend les heures de collecte, de classement et de relances de votre équipe. L'abonnement coûte une fraction de ce temps.</p>
+      <div class="prices">
+        <div class="price hot">
+          <div class="badge">🎁 1ᵉʳ mois offert</div>
+          <div class="lbl">Fondateurs · 3 à 5 premières agences</div>
+          <div class="amt">29€<span> /mois</span></div>
+          <div class="desc">1ᵉʳ mois gratuit, en échange d'un retour honnête sur l'outil.</div>
+        </div>
+        <div class="price">
+          <div class="lbl">Public</div>
+          <div class="amt">49€<span> /mois</span></div>
+          <div class="desc">Par agence, sans engagement.</div>
+        </div>
+      </div>
+      <a class="btn" href="#contact">Rejoindre les premières agences</a>
+      <p class="micro">Tarifs de lancement, susceptibles d'évoluer. Aucune carte requise pour en discuter.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 class="sec">Parlons de votre agence</h2>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto">Dites-nous comment vous gérez vos pièces aujourd'hui, et on vous montre Doclasio sur un cas concret.</p>
+    <a class="btn" href="mailto:contact@doclasio.fr">Écrire à Doclasio</a>
+    <div><a class="mail" href="mailto:contact@doclasio.fr">contact@doclasio.fr</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Doclasio — Classez • Organisez • Automatisez</span>
+    <span>
+      <a href="privacy.html" target="_blank" rel="noopener">Confidentialité</a> &nbsp;·&nbsp;
+      <a href="conditions.html" target="_blank" rel="noopener">Conditions</a> &nbsp;·&nbsp;
+      <a href="mailto:contact@doclasio.fr">contact@doclasio.fr</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

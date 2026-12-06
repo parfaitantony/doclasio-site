@@ -140,10 +140,10 @@
 
   /* ---------- Démonstration ---------- */
   .demo{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-  .demo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-  .phone{width:270px;margin:0 auto;border-radius:30px;background:#0c1220;padding:10px;
-    box-shadow:0 30px 60px rgba(20,43,72,.22);border:1px solid var(--d-s3)}
-  .phone video{border-radius:22px;width:100%;display:block;background:#0c1220}
+  .demo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+  .shot{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#0c1220;
+    box-shadow:0 30px 60px rgba(20,43,72,.22)}
+  .shot img{width:100%;display:block}
   .demo-steps{margin:22px 0 0;padding:0;list-style:none}
   .demo-steps li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
   .demo-steps li:last-child{border-bottom:0}
@@ -376,14 +376,15 @@
 <section id="demo" class="demo">
   <div class="wrap demo-grid">
     <div class="reveal">
-      <div class="phone">
-        <video src="demo.mp4" autoplay muted loop playsinline controls preload="auto"></video>
+      <div class="shot">
+        <img src="assistant.webp" alt="L'assistant Doclasio répond aux questions dans le chat" loading="lazy">
       </div>
+      <p class="form-note" style="text-align:center;margin-top:12px">Capture réelle — l'assistant Doclasio dans l'application</p>
     </div>
     <div>
       <p class="eyebrow reveal">Démonstration</p>
       <h2 class="sec reveal">Découvrez Doclasio en action.</h2>
-      <p class="sub reveal" style="margin-bottom:10px">Un aperçu animé de l'expérience : du dossier incomplet au dossier maîtrisé.</p>
+      <p class="sub reveal" style="margin-bottom:10px">Un assistant intégré répond à vos questions et agit sur vos dossiers — et tout reste suivi, du dossier incomplet au dossier maîtrisé.</p>
       <ul class="demo-steps">
         <li class="reveal"><span class="n">1</span><div><h4>Le tableau de bord</h4><p>Tous vos dossiers, leur statut et leur avancement au même endroit.</p></div></li>
         <li class="reveal"><span class="n">2</span><div><h4>Un dossier &amp; ses documents</h4><p>Chaque pièce rattachée à son dossier et à son étape.</p></div></li>

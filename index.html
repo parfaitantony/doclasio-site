@@ -16,13 +16,13 @@
 <style>
   :root{
     --ink:#142B48; --blue:#2864B5; --blue-d:#1d4e8f; --blue-light:#EAF2FC;
-    --bg:#FFFFFF; --bg2:#F5F8FC; --muted:#63748A; --border:#E2E8F0;
-    --ok:#1f9d6b; --warn:#C98A00;
-    --radius:16px; --shadow:0 10px 30px rgba(20,43,72,.07); --shadow-sm:0 2px 10px rgba(20,43,72,.05);
+    --bg:#FFFFFF; --bg2:#F5F8FC; --muted:#556276; --border:#E2E8F0;
+    --ok:#157347; --warn:#C98A00;
+    --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.08); --shadow-sm:0 2px 10px rgba(0,0,0,.06);
     --max:1140px; --ease:.2s cubic-bezier(.4,0,.2,1);
     /* tokens interface produit (sombre) pour l'aperçu */
     --d-bg:#0c1220; --d-s1:#141c2e; --d-s2:#1a2335; --d-s3:#253049;
-    --d-text:#e7edf7; --d-muted:#9aa8c0; --d-faint:#64748b;
+    --d-text:#e7edf7; --d-muted:#9aa8c0; --d-faint:#8795ad;
     --d-ok:#4ade80; --d-warn:#fbbf24; --d-blue:#5b9bff;
   }
   *{box-sizing:border-box}
@@ -33,18 +33,19 @@
   img,video,svg{max-width:100%;display:block}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
   section{padding:84px 0}
-  h2.sec{font-size:clamp(28px,4.2vw,40px);font-weight:800;letter-spacing:-.8px;line-height:1.12;margin:0 0 14px}
+  h2.sec{font-size:clamp(28px,4.2vw,40px);font-weight:800;letter-spacing:-.018em;line-height:1.12;margin:0 0 14px}
   .eyebrow{color:var(--blue);font-weight:800;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 12px}
   .sub{color:var(--muted);font-size:clamp(16px,2vw,18px);max-width:620px;margin:0 0 36px}
   .center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
 
   /* ---------- Boutons ---------- */
   .btn{display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff;font-weight:700;font-size:15.5px;
-    padding:14px 26px;border-radius:12px;border:0;cursor:pointer;transition:var(--ease);box-shadow:0 6px 18px rgba(40,100,181,.25)}
-  .btn:hover{background:var(--blue-d);transform:translateY(-1px);box-shadow:0 10px 24px rgba(40,100,181,.32)}
+    padding:14px 26px;border-radius:12px;border:0;cursor:pointer;transition:var(--ease);box-shadow:0 4px 14px rgba(0,0,0,.13)}
+  .btn:hover{background:var(--blue-d);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .btn:active{transform:translateY(1px)}
   .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--border);box-shadow:none}
   .btn.ghost:hover{background:var(--bg2);border-color:#cfdbec}
-  .btn.white{background:#fff;color:var(--blue)}
+  .btn.white{background:#fff;color:var(--blue);box-shadow:0 6px 18px rgba(0,0,0,.2)}
   .btn.white:hover{background:#f0f5fc}
   .btn.lg{padding:16px 32px;font-size:16.5px}
 
@@ -75,7 +76,7 @@
   .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
   .pill{display:inline-flex;align-items:center;gap:8px;background:var(--blue-light);color:var(--blue);
     font-weight:700;font-size:13px;padding:7px 15px;border-radius:999px;margin-bottom:22px}
-  .hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.05;letter-spacing:-1.6px;margin:0 0 20px;font-weight:900}
+  .hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;font-weight:900}
   .hero .lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:540px;margin:0 0 14px;font-weight:500}
   .hero .para{font-size:16px;color:var(--muted);max-width:520px;margin:0 0 30px}
   .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
@@ -85,9 +86,9 @@
 
   /* ---------- Aperçu dashboard (fenêtre sombre) ---------- */
   .window{border-radius:16px;background:var(--d-bg);border:1px solid var(--d-s3);overflow:hidden;
-    box-shadow:0 34px 70px rgba(20,43,72,.26);position:relative}
+    box-shadow:0 34px 70px rgba(0,0,0,.3);position:relative}
   .win-cap{position:absolute;top:12px;right:14px;z-index:2;background:rgba(12,18,32,.78);color:var(--d-muted);
-    font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--d-s3)}
+    font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--d-s3)}
   .win-bar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--d-s1);border-bottom:1px solid var(--d-s3)}
   .dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;display:block;opacity:.85}
   .win-bar .wb{display:flex;align-items:center;gap:8px;color:var(--d-text);font-weight:700;font-size:14px}
@@ -96,25 +97,25 @@
   .d-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
   .d-stat{background:var(--d-s2);border:1px solid var(--d-s3);border-radius:11px;padding:11px 12px}
   .d-stat .v{font-size:23px;font-weight:800;line-height:1;color:var(--d-text)}
-  .d-stat .l{font-size:10.5px;color:var(--d-muted);margin-top:5px;line-height:1.25}
+  .d-stat .l{font-size:12px;color:var(--d-muted);margin-top:5px;line-height:1.25}
   .d-table{background:var(--d-s1);border:1px solid var(--d-s3);border-radius:12px;overflow:hidden}
   .d-row{display:grid;grid-template-columns:1.5fr .8fr .7fr;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--d-s3)}
-  .d-row.head{border-top:0;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--d-faint)}
+  .d-row.head{border-top:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--d-faint)}
   .d-row .nm{font-size:13px;font-weight:600;color:var(--d-text)}
-  .d-row .sb{font-size:11px;color:var(--d-faint);margin-top:2px}
-  .d-tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;display:inline-block}
+  .d-row .sb{font-size:12px;color:var(--d-faint);margin-top:2px}
+  .d-tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;display:inline-block}
   .d-tag.op{color:var(--d-blue);background:rgba(91,155,255,.16)}
   .d-tag.ok{color:var(--d-ok);background:rgba(74,222,128,.14)}
   .d-docs{text-align:right;font-size:13px;font-weight:700}
   .d-docs.warn{color:var(--d-warn)}.d-docs.good{color:var(--d-ok)}
-  .d-docs .mk{font-size:10px;font-weight:600;color:var(--d-warn);margin-top:2px}
+  .d-docs .mk{font-size:11px;font-weight:600;color:var(--d-warn);margin-top:2px}
 
   /* ---------- Offre bienvenue ---------- */
   .offerband{background:var(--blue-light);border:1px solid #d4e5fa;border-radius:var(--radius);
     padding:30px 34px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;box-shadow:var(--shadow-sm)}
   .offerband .gift{font-size:40px;flex:none}
   .offerband .txt{flex:1;min-width:260px}
-  .offerband h3{margin:0 0 4px;font-size:clamp(20px,2.6vw,25px);font-weight:800;color:var(--ink)}
+  .offerband h2{margin:0 0 4px;font-size:clamp(20px,2.6vw,25px);font-weight:800;color:var(--ink)}
   .offerband p{margin:0;color:#3f5878;font-size:15.5px}
   .offerband .btn{flex:none}
 
@@ -129,9 +130,10 @@
   .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow-sm);transition:var(--ease)}
   .card:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:#d5e3f6}
-  .card .ic{width:52px;height:52px;border-radius:13px;background:var(--blue-light);color:var(--blue);
-    display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-  .card h3{margin:0 0 8px;font-size:20px;font-weight:800;color:var(--ink)}
+  .card .chead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .card .ic{color:var(--blue);display:flex;align-items:center;flex:none}
+  .card .ic svg{width:28px;height:28px}
+  .card h3{margin:0;font-size:22px;font-weight:800;color:var(--ink)}
   .card p{margin:0;color:var(--muted);font-size:15px}
   .card ul{margin:14px 0 0;padding:0;list-style:none}
   .card li{font-size:14px;color:#3b4a60;padding:5px 0 5px 24px;position:relative}
@@ -142,14 +144,14 @@
   .demo{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
   .demo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
   .shot{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#0c1220;
-    box-shadow:0 30px 60px rgba(20,43,72,.22)}
+    box-shadow:0 30px 60px rgba(0,0,0,.26)}
   .shot img{width:100%;display:block}
   .demo-steps{margin:22px 0 0;padding:0;list-style:none}
   .demo-steps li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
   .demo-steps li:last-child{border-bottom:0}
   .demo-steps .n{width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;font-weight:800;font-size:14px;
     display:flex;align-items:center;justify-content:center;flex-none;flex:none}
-  .demo-steps h4{margin:0 0 2px;font-size:16px}
+  .demo-steps h3{margin:0 0 2px;font-size:18px;font-weight:700}
   .demo-steps p{margin:0;color:var(--muted);font-size:14px}
   @media(max-width:860px){.demo-grid{grid-template-columns:1fr;gap:34px}}
 
@@ -158,7 +160,7 @@
   .sector{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px 20px;text-align:center;transition:var(--ease)}
   .sector:hover{border-color:#d5e3f6;box-shadow:var(--shadow-sm)}
   .sector .ic{font-size:30px;margin-bottom:10px}
-  .sector h4{margin:0 0 4px;font-size:16.5px}
+  .sector h3{margin:0 0 4px;font-size:18px;font-weight:700}
   .sector p{margin:0;color:var(--muted);font-size:13.5px}
   @media(max-width:820px){.sectors{grid-template-columns:repeat(2,1fr)}}
 
@@ -169,7 +171,7 @@
   .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .tcard{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px 22px}
   .tcard .ic{font-size:26px;margin-bottom:12px}
-  .tcard h4{margin:0 0 6px;font-size:16.5px;color:#fff}
+  .tcard h3{margin:0 0 6px;font-size:18px;font-weight:700;color:#fff}
   .tcard p{margin:0;color:#b9c6da;font-size:14px}
   @media(max-width:820px){.tgrid{grid-template-columns:repeat(2,1fr)}}
 
@@ -201,7 +203,7 @@
   .field label .opt{font-weight:500;color:var(--muted)}
   .field input,.field select,.field textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg2);
     border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;transition:var(--ease);width:100%}
-  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(40,100,181,.12)}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);background:#fff;outline:2px solid rgba(40,100,181,.55);outline-offset:1px}
   .field textarea{resize:vertical;min-height:96px}
   .form-note{font-size:12.5px;color:var(--muted);margin:4px 0 0}
   #form-msg{margin-top:14px;font-size:14.5px;font-weight:600;color:var(--ok);display:none}
@@ -263,15 +265,15 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill">🎁 1ᵉʳ mois offert pour les nouveaux</span>
       <h1>Vos dossiers,<br>enfin sous contrôle.</h1>
       <p class="lead">Centralisez vos documents, suivez l'avancement de vos dossiers et gardez une vision claire de ce qu'il reste à traiter.</p>
-      <p class="para">Doclasio récupère les pièces de chaque dossier depuis vos e-mails et votre Drive, les classe au bon endroit et vous signale automatiquement ce qui manque — pour que vous arrêtiez de courir après les documents.</p>
+      <p class="para">Doclasio récupère les pièces de chaque dossier depuis vos e-mails et votre Drive, les classe au bon endroit et vous signale automatiquement ce qui manque, pour que vous arrêtiez de courir après les documents.</p>
       <div class="hero-cta">
         <a class="btn lg" href="#contact">Profiter de mon mois offert</a>
         <a class="btn ghost lg" href="#demo">Voir la démonstration</a>
       </div>
-      <div class="reassure">🔒 <b>Lecture seule</b> — rien n'est modifié, déplacé ni supprimé dans vos originaux.</div>
+      <div class="reassure">🔒 <b>Lecture seule</b> : rien n'est modifié, déplacé ni supprimé dans vos originaux.</div>
+      <div class="reassure" style="margin-top:12px">🎁 <b style="color:var(--blue)">1ᵉʳ mois offert</b> pour les nouveaux. On configure tout avec vous.</div>
     </div>
 
     <!-- Aperçu de l'interface (représentation fidèle, données fictives) -->
@@ -317,8 +319,8 @@
     <div class="offerband reveal">
       <div class="gift">🎁</div>
       <div class="txt">
-        <h3>Nouveau sur Doclasio ? Profitez d'un mois offert.</h3>
-        <p>Découvrez la plateforme sur vos propres dossiers, sans avance de frais — on configure tout avec vous.</p>
+        <h2>Nouveau sur Doclasio ? Profitez d'un mois offert.</h2>
+        <p>Découvrez la plateforme sur vos propres dossiers, sans avance de frais. On configure tout avec vous.</p>
       </div>
       <a class="btn lg" href="#contact">Bénéficier de mon mois offert</a>
     </div>
@@ -328,7 +330,6 @@
 <!-- SECTION 4 — Le problème -->
 <section id="probleme">
   <div class="wrap">
-    <p class="eyebrow reveal">Le problème</p>
     <h2 class="sec reveal">Chaque dossier, la même course aux pièces</h2>
     <p class="sub reveal">Diagnostics, contrats, pièces d'identité, justificatifs… éparpillés entre les mails, le Drive et les relances. Résultat : du temps perdu et des dossiers qui bloquent au pire moment.</p>
     <div class="pains">
@@ -345,26 +346,22 @@
 <!-- SECTION 5 — La solution -->
 <section id="solutions" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="wrap center">
-    <p class="eyebrow reveal">La solution</p>
-    <h2 class="sec reveal">Centraliser, organiser, suivre — en un seul endroit</h2>
+    <h2 class="sec reveal">Centraliser, organiser, suivre, en un seul endroit</h2>
     <p class="sub reveal">Vous connectez vos outils une fois ; Doclasio s'occupe du reste, en continu.</p>
     <div class="cards3" style="text-align:left">
       <div class="card reveal">
-        <div class="ic"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></div>
-        <h3>Centraliser</h3>
+        <div class="chead"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></div><h3>Centraliser</h3></div>
         <p>Les pièces reçues par e-mail et sur le Drive sont récupérées en lecture seule et rassemblées dans votre Réception.</p>
         <ul><li>Import Gmail &amp; Google Drive</li><li>Reprise de l'historique</li><li>Rien n'est touché à la source</li></ul>
       </div>
       <div class="card reveal">
-        <div class="ic"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
-        <h3>Organiser</h3>
+        <div class="chead"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Organiser</h3></div>
         <p>Chaque pièce est rattachée au bon dossier et au bon document requis. Vous définissez vos classeurs, étapes et pièces attendues.</p>
         <ul><li>Classeurs &amp; étapes sur mesure</li><li>Documents requis par dossier</li><li>Dossier Drive créé automatiquement</li></ul>
       </div>
       <div class="card reveal">
-        <div class="ic"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
-        <h3>Suivre</h3>
-        <p>Vous voyez l'avancement de chaque dossier, les pièces manquantes et ce qu'il reste à vérifier — d'un coup d'œil.</p>
+        <div class="chead"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Suivre</h3></div>
+        <p>Vous voyez l'avancement de chaque dossier, les pièces manquantes et ce qu'il reste à vérifier, d'un coup d'œil.</p>
         <ul><li>Documents manquants en évidence</li><li>Statut &amp; étape de chaque dossier</li><li>Récapitulatifs par e-mail</li></ul>
       </div>
     </div>
@@ -382,14 +379,13 @@
       <p class="form-note" style="text-align:center;margin-top:12px">Capture réelle — l'assistant Doclasio dans l'application</p>
     </div>
     <div>
-      <p class="eyebrow reveal">Démonstration</p>
       <h2 class="sec reveal">Découvrez Doclasio en action.</h2>
-      <p class="sub reveal" style="margin-bottom:10px">Un assistant intégré répond à vos questions et agit sur vos dossiers — et tout reste suivi, du dossier incomplet au dossier maîtrisé.</p>
+      <p class="sub reveal" style="margin-bottom:10px">Un assistant intégré répond à vos questions et agit sur vos dossiers, et tout reste suivi : du dossier incomplet au dossier maîtrisé.</p>
       <ul class="demo-steps">
-        <li class="reveal"><span class="n">1</span><div><h4>Le tableau de bord</h4><p>Tous vos dossiers, leur statut et leur avancement au même endroit.</p></div></li>
-        <li class="reveal"><span class="n">2</span><div><h4>Un dossier &amp; ses documents</h4><p>Chaque pièce rattachée à son dossier et à son étape.</p></div></li>
-        <li class="reveal"><span class="n">3</span><div><h4>Les pièces manquantes</h4><p>Ce qui manque est signalé automatiquement, avant que ça bloque.</p></div></li>
-        <li class="reveal"><span class="n">4</span><div><h4>Le suivi des étapes</h4><p>Vous savez toujours où en est chaque dossier.</p></div></li>
+        <li class="reveal"><span class="n">1</span><div><h3>Le tableau de bord</h3><p>Tous vos dossiers, leur statut et leur avancement au même endroit.</p></div></li>
+        <li class="reveal"><span class="n">2</span><div><h3>Un dossier &amp; ses documents</h3><p>Chaque pièce rattachée à son dossier et à son étape.</p></div></li>
+        <li class="reveal"><span class="n">3</span><div><h3>Les pièces manquantes</h3><p>Ce qui manque est signalé automatiquement, avant que ça bloque.</p></div></li>
+        <li class="reveal"><span class="n">4</span><div><h3>Le suivi des étapes</h3><p>Vous savez toujours où en est chaque dossier.</p></div></li>
       </ul>
     </div>
   </div>
@@ -398,30 +394,28 @@
 <!-- SECTION 7 — Professionnels concernés -->
 <section id="fonctionnement">
   <div class="wrap center">
-    <p class="eyebrow reveal">Pour qui&nbsp;?</p>
     <h2 class="sec reveal">Pensé pour les métiers qui gèrent des dossiers</h2>
     <p class="sub reveal">Dès qu'une activité collecte des pièces et suit des dossiers dans la durée, Doclasio fait gagner du temps.</p>
     <div class="sectors">
-      <div class="sector reveal"><div class="ic">🏠</div><h4>Agences immobilières</h4><p>Mandats, compromis, diagnostics, pièces des parties.</p></div>
-      <div class="sector reveal"><div class="ic">⚖️</div><h4>Cabinets juridiques</h4><p>Dossiers clients, contrats, pièces de procédure.</p></div>
-      <div class="sector reveal"><div class="ic">📁</div><h4>Notaires &amp; études</h4><p>Actes, justificatifs, pièces à réunir avant signature.</p></div>
-      <div class="sector reveal"><div class="ic">🧾</div><h4>Gestion &amp; comptabilité</h4><p>Justificatifs, contrats et documents récurrents à classer.</p></div>
+      <div class="sector reveal"><div class="ic">🏠</div><h3>Agences immobilières</h3><p>Mandats, compromis, diagnostics, pièces des parties.</p></div>
+      <div class="sector reveal"><div class="ic">⚖️</div><h3>Cabinets juridiques</h3><p>Dossiers clients, contrats, pièces de procédure.</p></div>
+      <div class="sector reveal"><div class="ic">📁</div><h3>Notaires &amp; études</h3><p>Actes, justificatifs, pièces à réunir avant signature.</p></div>
+      <div class="sector reveal"><div class="ic">🧾</div><h3>Gestion &amp; comptabilité</h3><p>Justificatifs, contrats et documents récurrents à classer.</p></div>
     </div>
-    <p class="form-note reveal" style="margin-top:22px">Une autre activité à base de dossiers&nbsp;? <a href="#contact">Parlons-en</a> — Doclasio s'adapte à vos classeurs.</p>
+    <p class="form-note reveal" style="margin-top:22px">Une autre activité à base de dossiers&nbsp;? <a href="#contact">Parlons-en</a>. Doclasio s'adapte à vos classeurs.</p>
   </div>
 </section>
 
 <!-- SECTION 8 — Confiance & sécurité -->
 <section class="trust">
   <div class="wrap center">
-    <p class="eyebrow reveal">Confiance &amp; sécurité</p>
     <h2 class="sec reveal">Conçu pour qu'on vous confie vos dossiers</h2>
     <p class="sub reveal">Accéder à des documents est un acte de confiance. Doclasio est pensé en conséquence.</p>
     <div class="tgrid" style="text-align:left">
-      <div class="tcard reveal"><div class="ic">🔒</div><h4>Lecture seule</h4><p>Doclasio analyse une copie privée. Vos e-mails et fichiers d'origine ne sont jamais modifiés, déplacés ni supprimés.</p></div>
-      <div class="tcard reveal"><div class="ic">🧭</div><h4>Validation humaine</h4><p>L'outil propose le classement ; c'est vous qui confirmez. Pas de rattachement au hasard.</p></div>
-      <div class="tcard reveal"><div class="ic">🛡️</div><h4>Données cloisonnées</h4><p>Chaque entreprise accède uniquement à ses propres dossiers, derrière une connexion.</p></div>
-      <div class="tcard reveal"><div class="ic">🎛️</div><h4>Vous décidez</h4><p>Vous choisissez les dossiers, la période et les sources synchronisés. Vous gardez la main.</p></div>
+      <div class="tcard reveal"><div class="ic">🔒</div><h3>Lecture seule</h3><p>Doclasio analyse une copie privée. Vos e-mails et fichiers d'origine ne sont jamais modifiés, déplacés ni supprimés.</p></div>
+      <div class="tcard reveal"><div class="ic">🧭</div><h3>Validation humaine</h3><p>L'outil propose le classement ; c'est vous qui confirmez. Pas de rattachement au hasard.</p></div>
+      <div class="tcard reveal"><div class="ic">🛡️</div><h3>Données cloisonnées</h3><p>Chaque entreprise accède uniquement à ses propres dossiers, derrière une connexion.</p></div>
+      <div class="tcard reveal"><div class="ic">🎛️</div><h3>Vous décidez</h3><p>Vous choisissez les dossiers, la période et les sources synchronisés. Vous gardez la main.</p></div>
     </div>
   </div>
 </section>
@@ -429,7 +423,6 @@
 <!-- SECTION 9 — FAQ -->
 <section id="faq">
   <div class="wrap">
-    <p class="eyebrow center reveal">FAQ</p>
     <h2 class="sec center reveal">Vos questions, nos réponses</h2>
     <div class="faq" style="margin-top:30px">
       <details class="reveal"><summary>À quoi sert Doclasio&nbsp;?</summary><div class="ans">Doclasio centralise les documents de chaque dossier, les classe automatiquement au bon endroit et vous signale les pièces manquantes, pour suivre l'avancement de vos dossiers sans courir après les pièces.</div></details>
@@ -456,7 +449,6 @@
 <section id="contact">
   <div class="wrap contact-grid">
     <div class="contact-info">
-      <p class="eyebrow reveal">Contact</p>
       <h2 class="sec reveal">Parlons de votre activité</h2>
       <p class="sub reveal" style="margin-bottom:24px">Dites-nous comment vous gérez vos dossiers aujourd'hui, et on vous montre Doclasio sur un cas concret. Premier mois offert pour les nouveaux.</p>
       <div class="line reveal"><span class="ic">✉️</span><div><strong>E-mail</strong><br><a href="mailto:contact@doclasio.fr">contact@doclasio.fr</a></div></div>

@@ -147,6 +147,9 @@
   .shot{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#0c1220;
     box-shadow:0 30px 60px rgba(0,0,0,.26)}
   .shot img{width:100%;display:block}
+  .illus{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;margin:0;
+    box-shadow:0 20px 44px rgba(0,0,0,.10)}
+  .illus img{width:100%;display:block}
   .demo-steps{margin:22px 0 0;padding:0;list-style:none}
   .demo-steps li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
   .demo-steps li:last-child{border-bottom:0}
@@ -374,7 +377,12 @@
 <section id="demo" class="demo">
   <div class="wrap demo-grid">
     <div class="reveal">
-      <div class="shot">
+      <figure class="illus">
+        <img src="demo-visuel.jpg" alt="Illustration du fonctionnement : les documents reçus par e-mail ou sur le Drive sont classés dans le bon dossier, et les pièces manquantes sont signalées, en lecture seule." loading="lazy">
+      </figure>
+      <p class="form-note" style="text-align:center;margin-top:12px">Du mail ou du Drive&nbsp;→ classé dans le bon dossier&nbsp;→ ce qui manque est signalé <span style="opacity:.7">(illustration)</span></p>
+
+      <div class="shot" style="margin-top:24px">
         <img src="assistant.webp" alt="L'assistant Doclasio répond aux questions dans le chat" loading="lazy">
       </div>
       <p class="form-note" style="text-align:center;margin-top:12px">Capture réelle — l'assistant Doclasio dans l'application</p>

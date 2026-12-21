@@ -461,11 +461,16 @@
       <h2 class="sec reveal">Parlons de votre activité</h2>
       <p class="sub reveal" style="margin-bottom:24px">Dites-nous comment vous gérez vos dossiers aujourd'hui, et on vous montre Doclasio sur un cas concret. Premier mois offert pour les nouveaux.</p>
       <div class="line reveal"><span class="ic">✉️</span><div><strong>E-mail</strong><br><a href="mailto:contact@doclasio.fr">contact@doclasio.fr</a></div></div>
+      <div class="line reveal"><span class="ic">📞</span><div><strong>Téléphone</strong><br><a href="tel:+33753683018">07&nbsp;53&nbsp;68&nbsp;30&nbsp;18</a></div></div>
       <div class="line reveal"><span class="ic">🔒</span><div>Vos informations servent uniquement à vous recontacter.</div></div>
       <div class="line reveal"><span class="ic">🎁</span><div>Nouveau client&nbsp;? Précisez-le : votre 1ᵉʳ mois est offert.</div></div>
     </div>
 
-    <form class="cform reveal" id="cform" novalidate>
+    <form class="cform reveal" id="cform" action="https://formsubmit.co/contact@doclasio.fr" method="POST">
+      <input type="hidden" name="_subject" value="Nouvelle demande Doclasio (site)">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <div class="frow">
         <div class="field"><label for="f-nom">Nom et prénom</label><input id="f-nom" name="nom" type="text" autocomplete="name" required placeholder="Jean Dupont"></div>
         <div class="field"><label for="f-mail">E-mail professionnel</label><input id="f-mail" name="email" type="email" autocomplete="email" required placeholder="vous@votre-agence.fr"></div>
@@ -483,8 +488,8 @@
       <div class="field"><label for="f-msg">Message <span class="opt">(facultatif)</span></label>
         <textarea id="f-msg" name="message" placeholder="Comment gérez-vous vos dossiers aujourd'hui ?"></textarea></div>
       <button class="btn lg" type="submit" style="width:100%;justify-content:center">Envoyer ma demande</button>
-      <p class="form-note">En cliquant, votre logiciel de messagerie s'ouvre avec votre demande pré-remplie, prête à envoyer à contact@doclasio.fr.</p>
-      <p id="form-msg">✓ Votre messagerie s'ouvre avec votre demande pré-remplie — il ne reste qu'à cliquer sur « Envoyer ».</p>
+      <p class="form-note">Votre message part directement à notre équipe — réponse sous 24-48&nbsp;h.</p>
+      <p id="form-msg">✓ Merci, votre demande a bien été envoyée. On vous répond très vite.</p>
     </form>
   </div>
 </section>
@@ -546,22 +551,27 @@
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
   }
 
-  // Formulaire → e-mail pré-rempli (honnête : ouvre la messagerie, aucune fausse confirmation)
+  // Formulaire → envoi réel via FormSubmit (AJAX). Repli : soumission classique.
   document.getElementById('cform').addEventListener('submit',function(ev){
     ev.preventDefault();
     var f=ev.target;
     if(!f.nom.value.trim()||!f.email.value.trim()){f.reportValidity&&f.reportValidity();return;}
-    var corps=
-      'Nom : '+f.nom.value+'\n'+
-      'E-mail : '+f.email.value+'\n'+
-      'Entreprise : '+(f.entreprise.value||'—')+'\n'+
-      'Secteur : '+(f.secteur.value||'—')+'\n\n'+
-      'Message :\n'+(f.message.value||'—');
-    var url='mailto:contact@doclasio.fr'+
-      '?subject='+encodeURIComponent('Demande Doclasio — '+(f.entreprise.value||f.nom.value))+
-      '&body='+encodeURIComponent(corps);
-    document.getElementById('form-msg').style.display='block';
-    window.location.href=url;
+    if(f._honey&&f._honey.value){return;} // pot de miel anti-spam
+    var btn=f.querySelector('button[type=submit]'), old=btn.textContent;
+    btn.disabled=true; btn.textContent='Envoi…';
+    fetch('https://formsubmit.co/ajax/contact@doclasio.fr',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        Nom:f.nom.value, 'E-mail':f.email.value,
+        Entreprise:f.entreprise.value||'—', Secteur:f.secteur.value||'—',
+        Message:f.message.value||'—',
+        _subject:'Nouvelle demande Doclasio (site)', _template:'table'
+      })
+    }).then(function(r){return r.json();}).then(function(){
+      document.getElementById('form-msg').style.display='block';
+      f.reset(); btn.disabled=false; btn.textContent=old;
+    }).catch(function(){ f.submit(); }); // repli : envoi HTML classique
   });
 </script>
 <!-- Statistiques de visites — GoatCounter (sans cookie, RGPD) -->

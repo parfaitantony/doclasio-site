@@ -112,6 +112,20 @@
   .d-docs .mk{font-size:11px;font-weight:600;color:var(--d-warn);margin-top:2px}
 
   /* ---------- Offre bienvenue ---------- */
+  @media(max-width:480px){.win-bar .wb small{display:none}}
+  .h-body{background:#0c1322}
+  .h-title{color:#fff;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .h-sub{color:#a9b5cc;font-size:13px;margin:4px 0 14px}
+  .h-row{display:flex;gap:13px;align-items:flex-start;background:#152038;border-radius:12px;padding:14px;margin-top:8px}
+  .h-fold{width:30px;height:26px;flex:none;margin-top:2px}
+  .h-main{flex:1;min-width:0;font-size:13px;line-height:1.5;color:#e6ecf7}
+  .h-main .nm{font-size:15px;font-weight:700;color:#fff}
+  .h-main .sb{color:#a9b5cc;font-size:12px}
+  .h-main .mq b{color:#fcd34d;font-weight:700}
+  .h-prog{flex:none;color:#e6ecf7;font-size:12.5px}
+  .h-prog .seg{display:flex;gap:3px;margin-top:6px;width:78px}
+  .h-prog .seg i{flex:1;height:4px;border-radius:2px;background:#3d4b70}
+  .h-prog .seg i.on{background:#4ade80}
   .offerband{background:var(--blue-light);border:1px solid #d4e5fa;border-radius:var(--radius);
     padding:30px 34px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;box-shadow:var(--shadow-sm)}
   .offerband .gift{font-size:40px;flex:none}
@@ -150,13 +164,15 @@
   .illus{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#fff;margin:0;
     box-shadow:0 20px 44px rgba(0,0,0,.10)}
   .illus img{width:100%;display:block}
-  .demo-steps{margin:22px 0 0;padding:0;list-style:none}
-  .demo-steps li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
-  .demo-steps li:last-child{border-bottom:0}
-  .demo-steps .n{width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;font-weight:800;font-size:14px;
-    display:flex;align-items:center;justify-content:center;flex-none;flex:none}
-  .demo-steps h3{margin:0 0 2px;font-size:18px;font-weight:700}
-  .demo-steps p{margin:0;color:var(--muted);font-size:14px}
+  .caps{margin-top:72px;display:grid;gap:64px}
+  .cap{display:grid;grid-template-columns:.75fr 1.5fr;gap:48px;align-items:center}
+  .cap:nth-child(even) .cap-txt{order:2}
+  .cap:nth-child(even){grid-template-columns:1.5fr .75fr}
+  .cap .shot img{height:auto}
+  .cap .n{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center}
+  .cap h3{margin:14px 0 6px;font-size:24px;font-weight:800;line-height:1.2;color:var(--ink)}
+  .cap p{margin:0;color:var(--muted);font-size:16px}
+  @media(max-width:860px){.caps{margin-top:48px;gap:44px}.cap,.cap:nth-child(even){grid-template-columns:1fr;gap:18px}.cap:nth-child(even) .cap-txt{order:0}}
   @media(max-width:860px){.demo-grid{grid-template-columns:1fr;gap:34px}}
 
   /* ---------- Secteurs ---------- */
@@ -285,32 +301,25 @@
       <span class="win-cap">Aperçu de l'interface</span>
       <div class="win-bar">
         <span class="dots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#4ade80"></i></span>
-        <span class="wb"><svg width="20" height="20"><use href="#logo"/></svg> Doclasio <small>· Dossiers</small></span>
+        <span class="wb"><svg width="20" height="20"><use href="#logo"/></svg> Doclasio <small>· À traiter</small></span>
       </div>
-      <div class="win-body">
-        <div class="d-stats">
-          <div class="d-stat"><div class="v">12</div><div class="l">Dossiers</div></div>
-          <div class="d-stat"><div class="v" style="color:var(--d-warn)">3</div><div class="l">Documents manquants</div></div>
-          <div class="d-stat"><div class="v">2</div><div class="l">À vérifier</div></div>
-          <div class="d-stat"><div class="v" style="color:var(--d-blue)">1</div><div class="l">Validations</div></div>
+      <div class="win-body h-body">
+        <div class="h-title">4 dossiers attendent des pièces</div>
+        <div class="h-sub">1 échéance dépassée. 10 documents à classer.</div>
+        <div class="h-row">
+          <svg class="h-fold" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 0h11l4 5h17a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#1d57c4"/></svg>
+          <div class="h-main"><div class="nm">Location Petit</div><div class="sb">Dossier locataire, Locations</div><div class="ec" style="color:#f87171">Échéance dépassée de 2 jours</div><div class="mq"><b>Il manque</b> Justificatif de domicile, Attestation d'assurance</div></div>
+          <div class="h-prog">2 sur 4<div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
         </div>
-        <div class="d-table">
-          <div class="d-row head"><div>Dossier</div><div>Statut</div><div class="d-docs">Documents</div></div>
-          <div class="d-row">
-            <div><div class="nm">Vente — 12 rue des Tilleuls</div><div class="sb">Dupont · Compromis</div></div>
-            <div><span class="d-tag op">Ouvert</span></div>
-            <div class="d-docs warn">7 / 9<div class="mk">2 manquantes</div></div>
-          </div>
-          <div class="d-row">
-            <div><div class="nm">Location — 8 av. Jean Jaurès</div><div class="sb">Martin · Bail signé</div></div>
-            <div><span class="d-tag ok">Complet</span></div>
-            <div class="d-docs good">5 / 5</div>
-          </div>
-          <div class="d-row">
-            <div><div class="nm">Vente — Résidence Les Acacias</div><div class="sb">Bernard · Diagnostics</div></div>
-            <div><span class="d-tag op">Ouvert</span></div>
-            <div class="d-docs warn">6 / 8<div class="mk">2 manquantes</div></div>
-          </div>
+        <div class="h-row">
+          <svg class="h-fold" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 0h11l4 5h17a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#1d57c4"/></svg>
+          <div class="h-main"><div class="nm">Vente Martin</div><div class="sb">Compromis, Ventes</div><div class="ec" style="color:#fbbf24">Échéance dans 6 jours</div><div class="mq"><b>Il manque</b> Pièce d'identité acquéreur, DPE</div></div>
+          <div class="h-prog">4 sur 6<div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+        </div>
+        <div class="h-row">
+          <svg class="h-fold" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 0h11l4 5h17a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#1d57c4"/></svg>
+          <div class="h-main"><div class="nm">Vente Dubois</div><div class="sb">Compromis, Ventes</div><div class="ec" style="color:#e6ecf7">Échéance dans 12 jours</div><div class="mq"><b>Il manque encore</b> Titre de propriété</div></div>
+          <div class="h-prog">5 sur 6<div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
         </div>
       </div>
     </div>
@@ -384,14 +393,23 @@
     </div>
     <div>
       <h2 class="sec reveal">Découvrez Doclasio en action.</h2>
-      <p class="sub reveal" style="margin-bottom:10px">Un assistant intégré répond à vos questions et agit sur vos dossiers, et tout reste suivi : du dossier incomplet au dossier maîtrisé.</p>
-      <ul class="demo-steps">
-        <li class="reveal"><span class="n">1</span><div><h3>Le tableau de bord</h3><p>Tous vos dossiers, leur statut et leur avancement au même endroit.</p></div></li>
-        <li class="reveal"><span class="n">2</span><div><h3>Un dossier &amp; ses documents</h3><p>Chaque pièce rattachée à son dossier et à son étape.</p></div></li>
-        <li class="reveal"><span class="n">3</span><div><h3>Les pièces manquantes</h3><p>Ce qui manque est signalé automatiquement, avant que ça bloque.</p></div></li>
-        <li class="reveal"><span class="n">4</span><div><h3>Le suivi des étapes</h3><p>Vous savez toujours où en est chaque dossier.</p></div></li>
-      </ul>
+      <p class="sub reveal" style="margin-bottom:10px">Vos pièces arrivent par e-mail ou sur le Drive. Doclasio les rapproche du bon dossier et vous montre ce qui manque encore.</p>
     </div>
+  </div>
+  <div class="wrap caps">
+    <div class="cap reveal">
+      <div class="cap-txt"><span class="n">1</span><h3>Voyez tout de suite ce qui bloque</h3><p>Pour chaque dossier : les pièces reçues, celles qui manquent et l'échéance.</p></div>
+      <div class="shot"><img src="capture-liste.webp" width="866" height="703" alt="Liste des dossiers dans Doclasio, avec les pièces manquantes et les échéances" loading="lazy"></div>
+    </div>
+    <div class="cap reveal">
+      <div class="cap-txt"><span class="n">2</span><h3>Ouvrez un dossier, tout est là</h3><p>Les pièces reçues et les pièces manquantes, réunies sur un seul écran.</p></div>
+      <div class="shot"><img src="capture-dossier.webp" width="866" height="653" alt="Dossier Vente Martin : 4 pièces reçues sur 6, pièce d'identité acquéreur et DPE manquants" loading="lazy"></div>
+    </div>
+    <div class="cap reveal">
+      <div class="cap-txt"><span class="n">3</span><h3>Vous gardez la main</h3><p>Doclasio propose le dossier et le type de pièce. Vous validez d'un clic.</p></div>
+      <div class="shot"><img src="capture-validation.webp" width="866" height="354" alt="Un titre de propriété reçu par e-mail, que Doclasio propose de classer dans le dossier Vente Dubois" loading="lazy"></div>
+    </div>
+    <p class="form-note" style="text-align:center">Captures de l'application, avec des données fictives.</p>
   </div>
 </section>
 
